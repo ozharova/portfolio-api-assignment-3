@@ -194,9 +194,11 @@ The main difference from Assignment 2 is that the data is now stored in PostgreS
 
 ## Conclusion
 
-The project is a REST API for managing professional profiles.
+In Assignment 3, I connected the Portfolio API to PostgreSQL using the pg package. The API can create, read, update and delete profiles stored in the database. It also supports filtering by professional title.
 
-It supports CRUD operations, filtering, validation and error handling.
+I tested the endpoints with Postman. The API returned the expected status codes for successful requests, missing fields, duplicate emails and missing profiles. After restarting the Node.js server, the saved profiles were still available.
+
+This assignment helped me understand how Express, SQL and PostgreSQL work together in a backend application.
 
 
 ## Screenshots
