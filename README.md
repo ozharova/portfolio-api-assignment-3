@@ -192,6 +192,110 @@ I also learned how to create, read, update and delete database records.
 
 The main difference from Assignment 2 is that the data is now stored in PostgreSQL.
 
+## Screenshots
+
+### Get All Profiles
+A GET request returns all three profiles from PostgreSQL with status 200.
+
+![Get All Profiles](screenshots/01-get-all.png)
+
+### Filter by Title
+The title query parameter filters the list. Only profiles with Developer in their title are returned.
+
+![Filter](screenshots/02-filter.png)
+
+### Create Profile
+A POST request creates a profile. The response has status 201 and includes the generated ID and creation time.
+
+![Create](screenshots/03-create.png)
+
+### Update Profile
+A PUT request updates profile 4. The response shows the new title and bio with status 200.
+
+![Update](screenshots/04-update.png)
+
+### Delete Profile
+A DELETE request removes profile 4. Status 204 means the response has no body.
+
+![Delete](screenshots/05-delete.png)
+
+### Profile Not Found
+A GET request for the deleted profile returns status 404 and a Profile not found message.
+
+![Profile Not Found](screenshots/06-profile-not-found.png)
+
+### Validation
+A POST request with missing required fields returns status 400.
+
+![Validation](screenshots/07-validation.png)
+
+### Duplicate Email
+A POST request with an existing email returns status 409 because the email must be unique.
+
+![Duplicate Email](screenshots/08-duplicate-email.png)
+
+### Server Restart
+The Node.js server was stopped and started again. The terminal shows a successful connection to portfolio_db.
+
+![Server Restart](screenshots/09-server-restart.png)
+
+### Data Persistence
+After the server restart, a GET request still returns the three saved profiles. This shows data persistence.
+
+![Data Persistence](screenshots/10-data-persistence.png)
+
+### Get by ID
+A GET request for ID 1 returns one profile with status 200.
+
+![Get by ID](screenshots/11-get-by-id.png)
+
+### Invalid ID
+A GET request with abc as the ID returns status 400 because the ID must be a positive integer.
+
+![Invalid ID](screenshots/12-invalid-id.png)
+
+### Route Not Found
+A GET request to an unknown route returns status 404 and a Route not found message.
+
+![Route Not Found](screenshots/13-route-not-found.png)
+
+## Setup Screenshots
+
+### Server start
+The terminal shows that the application connected to PostgreSQL and started listening on port 3000.
+
+![Server start](screenshots/14-server-start.png)
+
+### Insert sample profiles
+Running seed.sql inserted three sample profiles into the database.
+
+![Insert sample profiles](screenshots/15-seed.png)
+
+### Create table
+Running schema.sql created the profiles table in PostgreSQL.
+
+![Create table](screenshots/16-schema.png)
+
+### Project setup
+The terminal shows the new project folder and the files copied from Assignment 2.
+
+![Project setup](screenshots/17-project-setup.png)
+
+### PostgreSQL running
+PostgreSQL is running on port 5432 in Postgres.app.
+
+![PostgreSQL running](screenshots/18-postgres-running.png)
+
+### PostgreSQL initialization
+Postgres.app showed an empty data directory before initialization.
+
+![PostgreSQL initialization](screenshots/19-postgres-initialize.png)
+
+### Initial project folder
+The initial project folder contains app.js, the MVC folders and the package files.
+
+![Initial project folder](screenshots/20-project-folder.png)
+
 ## Conclusion
 
 In Assignment 3, I connected the Portfolio API to PostgreSQL using the pg package. The API can create, read, update and delete profiles stored in the database. It also supports filtering by professional title.
@@ -199,69 +303,3 @@ In Assignment 3, I connected the Portfolio API to PostgreSQL using the pg packag
 I tested the endpoints with Postman. The API returned the expected status codes for successful requests, missing fields, duplicate emails and missing profiles. After restarting the Node.js server, the saved profiles were still available.
 
 This assignment helped me understand how Express, SQL and PostgreSQL work together in a backend application.
-
-
-## Screenshots
-
-### Get All Profiles
-![Get All Profiles](screenshots/01-get-all.png)
-
-### Filter by Title
-![Filter](screenshots/02-filter.png)
-
-### Create Profile
-![Create](screenshots/03-create.png)
-
-### Update Profile
-![Update](screenshots/04-update.png)
-
-### Delete Profile
-![Delete](screenshots/05-delete.png)
-
-### Profile Not Found
-![Profile Not Found](screenshots/06-profile-not-found.png)
-
-### Validation
-![Validation](screenshots/07-validation.png)
-
-### Duplicate Email
-![Duplicate Email](screenshots/08-duplicate-email.png)
-
-### Server Restart
-![Server Restart](screenshots/09-server-restart.png)
-
-### Data Persistence
-![Data Persistence](screenshots/10-data-persistence.png)
-
-### Get by ID
-![Get by ID](screenshots/11-get-by-id.png)
-
-### Invalid ID
-![Invalid ID](screenshots/12-invalid-id.png)
-
-### Route Not Found
-![Route Not Found](screenshots/13-route-not-found.png)
-
-## Setup Screenshots
-
-### Server start
-![Server start](screenshots/14-server-start.png)
-
-### Insert sample profiles
-![Insert sample profiles](screenshots/15-seed.png)
-
-### Create table
-![Create table](screenshots/16-schema.png)
-
-### Project setup
-![Project setup](screenshots/17-project-setup.png)
-
-### PostgreSQL running
-![PostgreSQL running](screenshots/18-postgres-running.png)
-
-### PostgreSQL initialization
-![PostgreSQL initialization](screenshots/19-postgres-initialize.png)
-
-### Initial project folder
-![Initial project folder](screenshots/20-project-folder.png)
-
